@@ -25,10 +25,7 @@ export default function ContactPage() {
       />
       <div className="grid-12 mt-14 gap-y-16 border-t border-line pt-6 md:mt-20">
         <Reveal className="col-span-12 md:col-span-4">
-          <p className="max-w-[32ch] text-paper/75">
-            Un poste, un projet, une collaboration ou simplement l&apos;envie d&apos;échanger : je réponds à chaque message.
-          </p>
-          <ul className="mt-10">
+          <ul>
             {links.map((l) => (
               <li key={l.label} className="border-b border-line">
                 <a
