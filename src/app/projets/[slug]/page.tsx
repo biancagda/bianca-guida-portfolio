@@ -101,18 +101,8 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       )}
 
-      {/* ─── Visuel principal (masqué pour une présentation sans `cover` : elle commence par sa propre page de titre) ─── */}
-      {(project.cover || !project.slides?.length) && (
+      {/* ─── Fiche (Contexte / Idée / Dispositif) : en tête, pour que les visuels s'enchaînent ensuite sans coupure ─── */}
       <div className="px-site mt-10 md:mt-14">
-        <Reveal>
-          {/* Visuel principal : `cover`, sinon la vignette, sinon un emplacement « à venir » */}
-          <ProjectMedia project={project} media={project.cover ?? project.thumbnail} ratio={project.cover ?? project.thumbnail ? undefined : "aspect-[16/9]"} sizes="100vw" priority />
-        </Reveal>
-      </div>
-      )}
-
-      {/* ─── Étude de cas ─── */}
-      <div className="px-site mt-10 space-y-12 md:mt-16 md:space-y-20">
         {fiche.some(({ key }) => project[key]?.length) && (
         <Reveal>
           <dl className="grid gap-x-10 gap-y-6 border-t border-line pt-6 md:grid-cols-3">
@@ -127,15 +117,27 @@ export default async function ProjectPage({ params }: Params) {
           </dl>
         </Reveal>
         )}
+      </div>
 
-        {/* Visuels */}
-        {inlineOrder.some((k) => project.inline?.[k]?.length) && (
+      {/* ─── Visuels : visuel principal puis tous les boards, à la suite ─── */}
+      <div className="px-site mt-10 space-y-3 md:mt-14 md:space-y-6">
+        {(project.cover || !project.slides?.length) && (
+        <Reveal>
+          {/* Visuel principal : `cover`, sinon la vignette, sinon un emplacement « à venir » */}
+          <ProjectMedia project={project} media={project.cover ?? project.thumbnail} ratio={project.cover ?? project.thumbnail ? undefined : "aspect-[16/9]"} sizes="100vw" priority />
+        </Reveal>
+        )}
+        {(inlineOrder.some((k) => project.inline?.[k]?.length) || !!project.gallery?.length) && (
           <div className="grid-12 gap-y-3 md:gap-y-6">
-            {inlineOrder.flatMap((k) => project.inline?.[k] ?? []).map((m) => (
+            {[...inlineOrder.flatMap((k) => project.inline?.[k] ?? []), ...(project.gallery ?? [])].map((m) => (
               <Figure key={m.src} project={project} media={m} />
             ))}
           </div>
         )}
+      </div>
+
+      {/* ─── Étude de cas ─── */}
+      <div className="px-site mt-10 space-y-12 md:mt-16 md:space-y-20">
 
         {/* Chiffres clés */}
         {project.figures && (
@@ -172,7 +174,7 @@ export default async function ProjectPage({ params }: Params) {
         ) : null}
 
         {/* Galerie — masquée si le projet est complet et n'a pas d'images supplémentaires */}
-        {(project.gallery?.length || (project.draft && !project.slides?.length)) && (
+        {project.draft && !project.slides?.length && !project.gallery?.length && (
         <section aria-label="Galerie">
           <p className="label mb-8 border-t border-line pt-5 text-mute">(Galerie)</p>
           <div className="grid-12 gap-y-6 md:gap-y-10">
