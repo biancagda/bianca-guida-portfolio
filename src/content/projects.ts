@@ -36,6 +36,8 @@ export type Media = {
   layout?: "full" | "wide" | "half" | "offset" | "narrow" | "small";
   /** PNG détouré : pas de fond derrière l'image. */
   transparent?: boolean;
+  /** Affiché tout à la fin de la page, après les chiffres clés. */
+  atEnd?: boolean;
   /** Bloc texte (titre, sous-titre, phrase phare) affiché autour du visuel, centré. */
   feature?: { title: string; subtitle?: string; highlight?: string };
   caption?: string;
@@ -908,6 +910,7 @@ export const projects: Project[] = [
         width: 2000,
         height: 818,
         layout: "full",
+        atEnd: true,
       },
     ],
     figures: [

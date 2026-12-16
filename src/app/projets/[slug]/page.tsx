@@ -84,7 +84,8 @@ export default async function ProjectPage({ params }: Params) {
   const next = getNextProject(project.slug);
   // Petits mockups détourés : affichés en collage à côté des chiffres clés (s'il y en a)
   const smalls = project.figures ? (project.gallery ?? []).filter((m) => m.layout === "small") : [];
-  const mainGallery = (project.gallery ?? []).filter((m) => !smalls.includes(m));
+  const mainGallery = (project.gallery ?? []).filter((m) => !smalls.includes(m) && !m.atEnd);
+  const endGallery = (project.gallery ?? []).filter((m) => m.atEnd);
 
   const meta = [
     ["Client", project.client],
@@ -226,6 +227,15 @@ export default async function ProjectPage({ params }: Params) {
               ))}
             </div>
           </section>
+        )}
+
+        {/* Visuels placés tout à la fin, après les chiffres clés */}
+        {endGallery.length > 0 && (
+          <div className="grid-12 gap-y-3 md:gap-y-6">
+            {endGallery.map((m) => (
+              <Figure key={m.src} project={project} media={m} />
+            ))}
+          </div>
         )}
 
         {/* Présentation page par page */}
