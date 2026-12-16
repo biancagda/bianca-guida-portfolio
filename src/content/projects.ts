@@ -847,7 +847,7 @@ export const projects: Project[] = [
           alt: "Double page : à gauche, « Roomy se réveilla en sursaut, terrifié par son cauchemar… Mais il était l'heure d'aller à l'école. » dans un halo jaune ; à droite, Roomy crie « AHHHHH » dans sa chambre en désordre",
           width: 1920,
           height: 1440,
-          layout: "wide",
+          layout: "full",
         },
       ],
     },
