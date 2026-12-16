@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -63,6 +64,9 @@ export default async function ProjectPage({ params }: Params) {
   const project = getProject((await params).slug);
   if (!project) notFound();
   const next = getNextProject(project.slug);
+  // Petits mockups détourés : affichés en collage à côté des chiffres clés (s'il y en a)
+  const smalls = project.figures ? (project.gallery ?? []).filter((m) => m.layout === "small") : [];
+  const mainGallery = (project.gallery ?? []).filter((m) => !smalls.includes(m));
 
   const meta = [
     ["Client", project.client],
@@ -143,9 +147,9 @@ export default async function ProjectPage({ params }: Params) {
           <ProjectMedia project={project} media={project.cover ?? project.thumbnail} ratio={project.cover ?? project.thumbnail ? undefined : "aspect-[16/9]"} sizes="100vw" priority />
         </Reveal>
         )}
-        {(inlineOrder.some((k) => project.inline?.[k]?.length) || !!project.gallery?.length) && (
+        {(inlineOrder.some((k) => project.inline?.[k]?.length) || !!mainGallery.length) && (
           <div className="grid-12 gap-y-3 md:gap-y-6">
-            {[...inlineOrder.flatMap((k) => project.inline?.[k] ?? []), ...(project.gallery ?? [])].map((m) => (
+            {[...inlineOrder.flatMap((k) => project.inline?.[k] ?? []), ...mainGallery].map((m) => (
               <Figure key={m.src} project={project} media={m} />
             ))}
           </div>
@@ -156,7 +160,43 @@ export default async function ProjectPage({ params }: Params) {
       <div className="px-site mt-10 space-y-12 md:mt-16 md:space-y-20">
 
         {/* Chiffres clés */}
-        {project.figures && (
+        {project.figures && smalls.length > 0 && (
+          <section aria-label="Chiffres clés" className="grid-12 items-center gap-y-12 border-t border-line pt-8 md:pt-10">
+            {/* Mockups posés en vrac, à gauche */}
+            <Reveal className="relative col-span-12 mx-auto -my-[8%] aspect-[5/4] w-[78%] md:col-span-5 md:my-0 md:w-full">
+              {smalls.slice(0, 3).map((m, i) => (
+                <Image
+                  key={m.src}
+                  src={m.src}
+                  alt={m.alt}
+                  width={m.width}
+                  height={m.height}
+                  sizes="(min-width: 768px) 25vw, 60vw"
+                  className={`absolute h-auto drop-shadow-[0_18px_24px_rgba(0,0,0,0.55)] ${
+                    [
+                      "left-0 top-[4%] z-10 w-[64%] -rotate-[7deg]",
+                      "bottom-[2%] right-0 z-20 w-[62%] rotate-[6deg]",
+                      "left-[22%] top-[30%] z-0 w-[50%] rotate-[2deg]",
+                    ][i]
+                  }`}
+                />
+              ))}
+            </Reveal>
+            {/* Chiffres, à droite */}
+            <div className="col-span-12 md:col-span-6 md:col-start-7">
+              <p className="label mb-8 text-mute">(Chiffres clés)</p>
+              <div className="grid grid-cols-2 gap-x-6 gap-y-10">
+                {project.figures.map((f, i) => (
+                  <Reveal key={f.label} delay={i * 0.08}>
+                    <p className="display text-[clamp(48px,5vw,88px)] text-signal">{f.value}</p>
+                    <p className="mt-2 text-paper/70">{f.label}</p>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+        {project.figures && smalls.length === 0 && (
           <section aria-label="Chiffres clés" className="grid-12 gap-y-10 border-t border-line pt-5">
             <p className="label col-span-12 text-mute md:col-span-4">(Chiffres clés)</p>
             <div className="col-span-12 grid grid-cols-2 gap-x-6 gap-y-10 md:col-span-8 md:grid-cols-4">
