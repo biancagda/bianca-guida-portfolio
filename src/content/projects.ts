@@ -27,6 +27,14 @@ export const categories = {
 
 export type CategoryKey = keyof typeof categories;
 
+/**
+ * Ordre particulier dans un filtre : ces projets passent en tête quand on clique
+ * sur la catégorie. Les autres suivent dans l'ordre normal.
+ */
+export const categoryPins: Partial<Record<CategoryKey, string[]>> = {
+  da: ["oh-my-cream"],
+};
+
 export type Media = {
   src: string;
   alt: string;

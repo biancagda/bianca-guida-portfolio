@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { categories, type CategoryKey, type Project } from "@/content/projects";
+import { categories, categoryPins, type CategoryKey, type Project } from "@/content/projects";
 import { ProjectGrid } from "./ProjectGrid";
 import { ProjectIndex } from "./ProjectIndex";
 import { Icon } from "./Icon";
@@ -33,7 +33,12 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
     return (Object.keys(categories) as CategoryKey[]).filter((c) => present.has(c)).map((c) => ({ key: c }));
   }, [projects]);
 
-  const list = filter === "all" ? projects : projects.filter((p) => p.categories.includes(filter));
+  const list = (() => {
+    if (filter === "all") return projects;
+    const inCat = projects.filter((p) => p.categories.includes(filter));
+    const pins = categoryPins[filter] ?? [];
+    return [...pins.map((slug) => inCat.find((p) => p.slug === slug)).filter((p): p is Project => !!p), ...inCat.filter((p) => !pins.includes(p.slug))];
+  })();
 
   return (
     <>
