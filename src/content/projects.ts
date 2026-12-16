@@ -113,7 +113,7 @@ const lo = "/images/projets/lov-magazine";
 export const projects: Project[] = [
   {
     slug: "flying-blue-lime",
-    title: "Flying Blue × Lime",
+    title: "Flying Blue",
     client: "Flying Blue — Air France KLM",
     year: "2025",
     role: "Direction artistique & conception",
