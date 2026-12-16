@@ -34,7 +34,9 @@ export type Media = {
   width: number;
   height: number;
   /** Mise en page dans la galerie : pleine largeur, large, moitié, ou décalée. */
-  layout?: "full" | "wide" | "half" | "offset" | "narrow";
+  layout?: "full" | "wide" | "half" | "offset" | "narrow" | "small";
+  /** PNG détouré : pas de fond derrière l'image. */
+  transparent?: boolean;
   caption?: string;
 };
 
@@ -162,6 +164,22 @@ export const projects: Project[] = [
         height: 1080,
         layout: "full",
         caption: "Planche de synthèse — dispositif 360°",
+      },
+      {
+        src: `${fb}/guide-manhattan.webp`,
+        alt: "Mockup du guide Flying Blue ouvert sur la double page Manhattan : gratte-ciels, logo I love NY et textes sur Little Italy",
+        width: 2000,
+        height: 1467,
+        layout: "small",
+        transparent: true,
+      },
+      {
+        src: `${fb}/guide-carte.webp`,
+        alt: "Mockup du guide Flying Blue : carte illustrée de New York (Manhattan, SoHo, Central Park, Brooklyn) et page d'introduction bleue",
+        width: 2000,
+        height: 1600,
+        layout: "small",
+        transparent: true,
       },
     ],
   },

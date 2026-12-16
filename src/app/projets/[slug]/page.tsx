@@ -41,6 +41,8 @@ const galleryPlace: Record<NonNullable<Media["layout"]>, string> = {
   offset: "col-span-12 md:col-start-5 md:col-span-8",
   /** Image étroite / basse définition : centrée, jamais agrandie. */
   narrow: "col-span-12 mx-auto w-full max-w-[430px]",
+  /** Petit visuel secondaire, deux par ligne sur ordinateur. */
+  small: "col-span-6 md:col-span-4 md:[&:nth-last-child(2)]:col-start-3",
 };
 
 function Figure({ project, media, priority }: { project: Project; media: Media; priority?: boolean }) {

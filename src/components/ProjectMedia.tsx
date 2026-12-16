@@ -24,7 +24,7 @@ export function ProjectMedia({ project, media, sizes, ratio, priority, className
 
   if (media) {
     return (
-      <div className={`relative overflow-hidden bg-ink-2 ${ratio ?? ""} ${className}`}>
+      <div className={`relative overflow-hidden ${media.transparent ? "" : "bg-ink-2"} ${ratio ?? ""} ${className}`}>
         <Image
           src={media.src}
           alt={media.alt}
