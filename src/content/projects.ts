@@ -306,7 +306,6 @@ export const projects: Project[] = [
     title: "Oh My Cream",
     client: "Oh My Cream! Skincare",
     year: "2026",
-    role: "Projet d'équipe — avec Cybil Ajacques, Loup Arbel, Mila Capron, Olivia Cheno et Georges Gautier",
     frame: "Campagne 360 — Sup de Pub Paris",
     categories: ["campagne", "da"],
     tagline: "Le soin parfait d'une vie imparfaite.",
