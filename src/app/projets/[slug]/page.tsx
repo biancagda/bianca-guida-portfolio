@@ -48,6 +48,24 @@ const galleryPlace: Record<NonNullable<Media["layout"]>, string> = {
 
 function Figure({ project, media, priority }: { project: Project; media: Media; priority?: boolean }) {
   const place = galleryPlace[media.layout ?? "full"];
+  // Bloc « texte + visuel détouré centré », écrit avec la typo du site
+  if (media.feature) {
+    const f = media.feature;
+    return (
+      <Reveal className="col-span-12 my-10 border-y border-line py-12 md:my-16 md:py-20">
+        <div className="mx-auto max-w-[920px] text-center">
+          <h3 className="display text-[clamp(34px,4.4vw,68px)] leading-[0.95]">{f.title}</h3>
+          {f.subtitle && <p className="label mt-4 text-signal">{f.subtitle}</p>}
+        </div>
+        <div className="mx-auto mt-10 w-full max-w-[640px] md:mt-14">
+          <ProjectMedia project={project} media={media} sizes="(min-width: 768px) 640px, 90vw" />
+        </div>
+        {f.highlight && (
+          <p className="serif-i mx-auto mt-10 max-w-[760px] text-center text-[clamp(20px,2vw,30px)] leading-[1.2] text-paper/90 md:mt-14">{f.highlight}</p>
+        )}
+      </Reveal>
+    );
+  }
   return (
     <Reveal className={place}>
       <figure>
@@ -173,7 +191,7 @@ export default async function ProjectPage({ params }: Params) {
                   height={m.height}
                   sizes="(min-width: 768px) 25vw, 60vw"
                   className={`absolute h-auto drop-shadow-[0_18px_24px_rgba(0,0,0,0.55)] ${
-                    [
+                    smalls.length === 1 ? "inset-x-0 top-1/2 z-10 w-full -translate-y-1/2" : [
                       "left-0 top-[4%] z-10 w-[64%] -rotate-[7deg]",
                       "bottom-[2%] right-0 z-20 w-[62%] rotate-[6deg]",
                       "left-[22%] top-[30%] z-0 w-[50%] rotate-[2deg]",

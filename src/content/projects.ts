@@ -36,6 +36,8 @@ export type Media = {
   layout?: "full" | "wide" | "half" | "offset" | "narrow" | "small";
   /** PNG détouré : pas de fond derrière l'image. */
   transparent?: boolean;
+  /** Bloc texte (titre, sous-titre, phrase phare) affiché autour du visuel, centré. */
+  feature?: { title: string; subtitle?: string; highlight?: string };
   caption?: string;
 };
 
@@ -881,18 +883,24 @@ export const projects: Project[] = [
         layout: "full",
       },
       {
-        src: "/images/projets/playmobil/04-podcast-spotify.webp",
-        alt: "Le podcast Playmobil sur Spotify Kids : un smartphone et six figurines photographiées sur fonds colorés",
-        width: 2000,
-        height: 1141,
-        layout: "full",
+        src: "/images/projets/playmobil/04-podcast-visuel.webp",
+        alt: "Le podcast Playmobil sur Spotify Kids : un smartphone entouré de quatre figurines photographiées sur fonds colorés",
+        width: 1154,
+        height: 746,
+        transparent: true,
+        feature: {
+          title: "Entrer dans le quotidien des familles, s'inviter dans leur rituel du soir",
+          subtitle: "Le podcast Playmobil, diffusé sur Spotify Kids",
+          highlight: "Les parents le choisissent, les enfants le redemandent : Playmobil s'installe durablement dans le quotidien des familles.",
+        },
       },
       {
-        src: "/images/projets/playmobil/05-instagram.webp",
-        alt: "Posts Instagram Playmobil : le pirate, la princesse « Chaque princesse a son histoire » et une vidéo du podcast",
+        src: "/images/projets/playmobil/05-instagram-posts.webp",
+        alt: "Posts Instagram Playmobil : le pirate, la princesse « Chaque princesse a son histoire » dans un smartphone, et une vidéo du podcast",
         width: 1864,
-        height: 1236,
-        layout: "full",
+        height: 1278,
+        layout: "small",
+        transparent: true,
       },
       {
         src: "/images/projets/playmobil/06-activation.webp",
