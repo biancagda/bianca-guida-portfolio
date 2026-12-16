@@ -832,6 +832,15 @@ export const projects: Project[] = [
     context: ["Livre pour enfant écrit et illustré à la main."],
     concept: ["Une chambre en désordre devient un cauchemar : de quoi donner envie de ranger."],
     inline: {
+      concept: [
+        {
+          src: `${ro}/livres-mockup.webp`,
+          alt: "Plusieurs exemplaires de « La Chambre noire de Roomy » ouverts : la couverture et la double page « Il est tard, Roomy a l'école demain, il doit vite se coucher… »",
+          width: 1920,
+          height: 1440,
+          layout: "full",
+        },
+      ],
       identity: [
         {
           src: `${ro}/double-page-reveil.jpg`,
