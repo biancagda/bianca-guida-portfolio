@@ -850,6 +850,12 @@ export const projects: Project[] = [
     tagline: "Aussi solide dans les mains des enfants que dans la mémoire des adultes.",
     color: "#1d4fd8",
     ink: "#ffd23f",
+    thumbnail: {
+      src: "/images/projets/playmobil/vignette.webp",
+      alt: "Moitié de tête d'une figurine Playmobil à gauche, logo playmobil blanc sur fond bleu",
+      width: 2000,
+      height: 1249,
+    },
     cover: {
       src: "/images/projets/playmobil/01-cowboy.webp",
       alt: "Affiche Playmobil en ville : un cowboy Playmobil, « J'ai traversé le désert du salon, survécu à une chute libre depuis le premier étage, dormi 3 ans sous le lit de Lisa. Et je suis toujours là. »",
