@@ -19,11 +19,10 @@
  */
 
 export const categories = {
+  campagne: "Campagne pub",
   branding: "Identité visuelle",
   da: "Direction artistique",
-  edition: "Édition / Print",
-  campagne: "Campagne 360",
-  image: "Photographie / Image",
+  edition: "Édition",
 } as const;
 
 export type CategoryKey = keyof typeof categories;
@@ -232,7 +231,7 @@ export const projects: Project[] = [
     slug: "torta-di-spaghetti",
     title: "Torta",
     year: "2026",
-    categories: ["branding", "image"],
+    categories: ["branding"],
     tagline: "La pizza a trouvé sa cousine.",
     color: "#1f5fd6",
     ink: "#f6d64a",
@@ -346,7 +345,7 @@ export const projects: Project[] = [
     title: "Patagonia",
     client: "Patagonia — Worn Wear",
     year: "2025",
-    categories: ["campagne", "da", "image"],
+    categories: ["campagne", "da"],
     tagline: "Quand on aime, on n'abandonne pas. On répare !",
     color: "#2f3a33",
     ink: "#f2efe6",
@@ -718,7 +717,7 @@ export const projects: Project[] = [
     title: "LOV Magazine",
     year: "2024",
     frame: "Numéro 1 — avril 2024",
-    categories: ["edition", "da", "image"],
+    categories: ["edition", "da"],
     tagline: "Dérober, chaparder, chiper.",
     color: "#e23b2e",
     ink: "#fff3e0",
@@ -777,7 +776,7 @@ export const projects: Project[] = [
     title: "Clean Up Day",
     client: "World Clean Up Day — journée mondiale du nettoyage",
     year: "2024",
-    categories: ["campagne", "branding", "image"],
+    categories: ["campagne", "branding"],
     tagline: "Votre baignade en mer en 2038 ?",
     color: "#1e4fa0",
     ink: "#f4ea3c",
@@ -811,7 +810,7 @@ export const projects: Project[] = [
     title: "La Chambre noire de Roomy",
     year: "2024",
     role: "Écriture, illustration & mise en page",
-    categories: ["edition", "image"],
+    categories: ["edition"],
     tagline: "Le livre qui donne envie de ranger sa chambre.",
     color: "#1e1e1e",
     ink: "#d7d2c8",
