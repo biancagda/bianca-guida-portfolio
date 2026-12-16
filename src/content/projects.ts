@@ -82,6 +82,8 @@ export type Project = {
   /** Visuels insérés après une étape précise de l'étude de cas. */
   inline?: Partial<Record<"context" | "problem" | "concept" | "research" | "identity" | "applications", Media[]>>;
   gallery?: Media[];
+  /** Vidéo affichée en premier sur la page projet (avant tous les visuels). Fichiers dans public/videos/. */
+  video?: { src: string; poster: string; width: number; height: number };
   /**
    * Présentation complète, page par page (ex. les slides d'une campagne 360).
    * Affichées en pleine largeur, dans l'ordre, avec un compteur « 01 / 12 ».
@@ -125,6 +127,7 @@ export const projects: Project[] = [
       width: 1206,
       height: 670,
     },
+    video: { src: "/videos/flying-blue.mp4", poster: "/videos/flying-blue-poster.jpg", width: 1360, height: 576 },
     cover: {
       src: `${fb}/affiche-new-york.webp`,
       alt: "Affiche Flying Blue dans un couloir de métro : une jeune femme à vélo Lime, titre « Cette balade à vélo m'amène jusqu'à New York* »",

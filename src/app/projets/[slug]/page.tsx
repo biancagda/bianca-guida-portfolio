@@ -121,6 +121,20 @@ export default async function ProjectPage({ params }: Params) {
 
       {/* ─── Visuels : visuel principal puis tous les boards, à la suite ─── */}
       <div className="px-site mt-10 space-y-3 md:mt-14 md:space-y-6">
+        {project.video && (
+          <Reveal>
+            <video
+              className="block h-auto w-full bg-ink-2"
+              src={project.video.src}
+              poster={project.video.poster}
+              width={project.video.width}
+              height={project.video.height}
+              controls
+              playsInline
+              preload="metadata"
+            />
+          </Reveal>
+        )}
         {(project.cover || !project.slides?.length) && (
         <Reveal>
           {/* Visuel principal : `cover`, sinon la vignette, sinon un emplacement « à venir » */}
