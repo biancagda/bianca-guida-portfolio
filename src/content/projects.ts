@@ -33,6 +33,7 @@ export type CategoryKey = keyof typeof categories;
  */
 export const categoryPins: Partial<Record<CategoryKey, string[]>> = {
   da: ["oh-my-cream"],
+  campagne: ["flying-blue-lime", "macareoni", "patagonia", "opal", "vico", "horee", "playmobil", "oh-my-cream"],
 };
 
 export type Media = {
@@ -787,7 +788,7 @@ export const projects: Project[] = [
     title: "Clean Up Day",
     client: "World Clean Up Day — journée mondiale du nettoyage",
     year: "2024",
-    categories: ["campagne", "branding"],
+    categories: ["branding"],
     tagline: "Votre baignade en mer en 2038 ?",
     color: "#1e4fa0",
     ink: "#f4ea3c",
