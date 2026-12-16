@@ -841,6 +841,16 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    slug: "playmobil",
+    title: "Playmobil",
+    client: "Playmobil",
+    categories: ["campagne", "da"],
+    tagline: "⚠︎ Accroche à compléter",
+    color: "#1d4fd8",
+    ink: "#ffd23f",
+    draft: true, // ⚠︎ visuels et textes à venir — passe à false une fois ajoutés
+  },
 ];
 
 /** L'image qui représente le projet dans les listes : la vignette, sinon le visuel principal. */
