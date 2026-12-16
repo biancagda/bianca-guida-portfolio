@@ -898,8 +898,8 @@ export const projects: Project[] = [
       },
     ],
     figures: [
-      { value: "50 M", label: "d'impressions médias" },
-      { value: "150 000", label: "visiteurs attendus à l'exposition" },
+      { value: "300 K€", label: "d'earned media pour l'activation" },
+      { value: "+15 %", label: "de ventes sur les figurines" },
       { value: "1 M", label: "d'heures d'écoute du podcast" },
       { value: "+65 %", label: "de recherches « Playmobil » sur Google" },
     ],
