@@ -356,7 +356,7 @@ export const projects: Project[] = [
     slug: "patagonia",
     title: "Patagonia",
     client: "Patagonia — Worn Wear",
-    year: "2025",
+    year: "2026",
     categories: ["campagne", "da"],
     tagline: "Quand on aime, on n'abandonne pas. On répare !",
     color: "#2f3a33",
