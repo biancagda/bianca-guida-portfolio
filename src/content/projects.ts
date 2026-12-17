@@ -19,7 +19,7 @@
  */
 
 export const categories = {
-  campagne: "Campagne",
+  campagne: "Campagnes",
   branding: "Identité visuelle",
   da: "Direction artistique",
   edition: "Édition",
