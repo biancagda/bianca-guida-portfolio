@@ -569,7 +569,7 @@ export const projects: Project[] = [
     concept: ["Les punchlines du rap rencontrent la street food : #StreetandChips."],
     applications: ["Affichage, packs avec QR code et une playlist Spotify par saveur."],
     inline: {
-      concept: [
+      applications: [
         {
           src: `${vi}/board-street-and-chips.jpg`,
           alt: "Board #StreetandChips : insight, big idea, concept, déclinaisons d'affiches colorées par saveur, packaging avec QR code et playlists Spotify",
@@ -579,7 +579,7 @@ export const projects: Project[] = [
           caption: "Board de campagne — #StreetandChips",
         },
       ],
-      applications: [
+      concept: [
         {
           src: `${vi}/board-playlists-spotify.jpg`,
           alt: "Board playlists Spotify : quatre playlists Street and Chips, une par saveur (Bœuf Thaï, Cheese Naan, Tzatziki, Spicy Curry Sauce)",
